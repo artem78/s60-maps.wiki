@@ -36,3 +36,5 @@ LANG 01 16
 ```
 1) Rebuild project in Carbide IDE.
 1) Make pull request.
+
+See [this commit](https://github.com/artem78/s60-maps/commit/48adc77a4e2ce44ce7ef9dba390cd4eb57fa4a68).
