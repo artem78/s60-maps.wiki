@@ -8,7 +8,7 @@ If you are not a Symbian developer, just make copy of [data/S60Maps.l01](https:/
 
 # More complex method
 
-1) First you need to know two-digit code for your language. You can get it from [this table](https://gist.github.com/artem78/8604e273009538edbde51243cd8677b5). For example: for Russian language code is 16.
+1) First you need to know two-digit code for your language. You can get it from [s60v3](https://gist.github.com/artem78/8604e273009538edbde51243cd8677b5) or [s60v5](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e) lists. For example: for Russian language code is 16.
 2) Make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file with your language code in extension (for example: for Russian filename will be `S60Maps.l16`).
 3) Open file in text editor (Notepad++ or what your like) in UTF-8 encoding. Add string `CHARACTER_SET UTF8` before string definitions.
 ![](https://i.ibb.co/5FYKgN5/20210109-221823-2.png)
