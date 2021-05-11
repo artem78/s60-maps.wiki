@@ -39,7 +39,7 @@ LANG 01 <b>16</b>
 </pre>
 8) Rebuild project in Carbide IDE.
 9) Run and test that it works correctly.
-10) Make pull request.
+10) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
 ## Example
 See [this commit](https://github.com/artem78/s60-maps/commit/48adc77a4e2ce44ce7ef9dba390cd4eb57fa4a68) as example.
