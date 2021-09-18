@@ -29,7 +29,7 @@ START RESOURCE S60Maps.rss
 	LANG 01 <b>16</b>
 END
 </pre>
-* And in line 86:
+* And in line 88:
 <pre>
 LANG 01 <b>16</b>
 </pre>
