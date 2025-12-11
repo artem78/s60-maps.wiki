@@ -58,7 +58,7 @@ LANG 01 <b>16</b>
 <pre>
 "$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>16</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>16</b>"
 </pre>
-8) Rebuild project in Carbide IDE.
+8) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
 9) Run and test that it works correctly.
 10) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
