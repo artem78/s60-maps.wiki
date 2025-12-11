@@ -20,7 +20,7 @@ Now we have these translations:
 | S60Maps.l93  | Ukrainian              | No        |
 | S60Maps.l103 | Galician               | No        |
 
-You can update exists or add new one.
+You can update any of them or add new one.
 
 # Adding new translation
 ## Easy method
