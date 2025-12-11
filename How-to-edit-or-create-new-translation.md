@@ -1,12 +1,33 @@
-If you want to add new language to this software, this guide describes you how to do this.
+If you want to add new language to this software or edit existing one, this guide describes you how to do this.
+
+# Overview
 
 Program language depends on language choosed in phone`s settings. If it not found, system try to find similar one or English will be used.
 
-# Easy method
+All localization files located in [data](https://github.com/artem78/s60-maps/tree/master/data) directory and have names like `S60Maps.lxx` where `xx` 2 or 3 digit language code.
 
-If you are not a Symbian developer, just make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file and translate all strings in double quotes. Save file in UTF-8 encoding and [send it to me](mailto:megabyte1024@ya.ru?subject=s60maps%20translation).
+Now we have these translations:
 
-# More complex method
+| Filename     | Language               | Complete? |
+|--------------|------------------------|-----------|
+| S60Maps.l01  | UK English             | Yes       |
+| S60Maps.l04  | Spanish                | No        |
+| S60Maps.l13  | Portuguese             | No        |
+| S60Maps.l16  | Russian                | Yes       |
+| S60Maps.l27  | Polish                 | No        |
+| S60Maps.l57  | Hebrew                 | No        |
+| S60Maps.l83  | Latin American Spanish | No        |
+| S60Maps.l93  | Ukrainian              | No        |
+| S60Maps.l103 | Galician               | No        |
+
+You can update exists or add new one.
+
+# Adding new translation
+## Easy method
+
+If you are not a <!--Symbian--> developer, just make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file and translate all strings in double quotes. Save file in UTF-8 encoding and [send it to me](mailto:megabyte1024@ya.ru?subject=s60maps%20translation).
+
+## More complex method
 
 1) First you need to know numeric code for your language. You can get it from [s60v3](https://gist.github.com/artem78/8604e273009538edbde51243cd8677b5) or [s60v5](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e) lists. For example: for Russian language code is 16.
 2) Make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file with your language code in extension (for example: for Russian filename will be `S60Maps.l16`).
@@ -41,5 +62,5 @@ LANG 01 <b>16</b>
 9) Run and test that it works correctly.
 10) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
-## Example
+### Example
 See [this commit](https://github.com/artem78/s60-maps/commit/48adc77a4e2ce44ce7ef9dba390cd4eb57fa4a68) as example.
