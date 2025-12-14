@@ -31,16 +31,18 @@ If you are not a <!--Symbian--> developer, just make copy of [data/S60Maps.l01](
 
 1) First you need to know numeric code for your language. You can get it from [s60v3](https://gist.github.com/artem78/8604e273009538edbde51243cd8677b5) or [s60v5](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e) lists. For example: for Russian language code is 16.
 2) Make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file with your language code in extension (for example: for Russian filename will be `S60Maps.l16`).
-3) Open file in text editor (Notepad++ or what you like) in UTF-8 encoding. Add string `CHARACTER_SET UTF8` before string definitions.
+3) Open file in text editor (Notepad++ or what you like) in UTF-8 encoding. Add string `CHARACTER_SET UTF8` before string definitions.<br>
 ![](https://i.ibb.co/5FYKgN5/20210109-221823-2.png)
 4) Translate all strings in double quotes in lines started with `#define` keyword.
-5) Open `data/S60Maps.loc` file and add these lines (at this place and futher replace **16** with your language code):
+5) Make sure your file in **UTF-8** charset and save it<br>
+![](https://i.ibb.co/F47zKmpK/20251214-131342.png)
+6) Open `data/S60Maps.loc` file and add these lines (at this place and futher replace **16** with your language code):
 <pre>
 #ifdef LANGUAGE_<b>16</b>
 #include "S60Maps.l<b>16</b>"
 #endif
 </pre>
-6) Open `group/S60Maps.mmp` and add your language code in two places:
+7) Open `group/S60Maps.mmp` and add your language code in two places:
 * In line 33:
 <pre>
 START RESOURCE S60Maps.rss
@@ -54,13 +56,13 @@ END
 <pre>
 LANG 01 <b>16</b>
 </pre>
-7) Open `sis/S60Maps.pkg` and add this line:
+8) Open `sis/S60Maps.pkg` and add this line:
 <pre>
 "$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>16</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>16</b>"
 </pre>
-8) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
-9) Run and test that it works correctly.
-10) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
+9) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
+10) Run and test that it works correctly.
+11) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
 ### Example
 See [this commit](https://github.com/artem78/s60-maps/commit/48adc77a4e2ce44ce7ef9dba390cd4eb57fa4a68) as example.
