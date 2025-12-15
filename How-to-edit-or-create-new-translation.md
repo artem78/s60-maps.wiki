@@ -12,13 +12,13 @@ Now we have these translations:
 |--------------|------------------------|-----------|
 | S60Maps.l01  | UK English             | Yes       |
 | S60Maps.l04  | Spanish                | Yes       |
-| S60Maps.l13  | Portuguese             | No        |
+| S60Maps.l13  | Portuguese             | **No**    |
 | S60Maps.l16  | Russian                | Yes       |
-| S60Maps.l27  | Polish                 | No        |
-| S60Maps.l57  | Hebrew                 | No        |
+| S60Maps.l27  | Polish                 | **No**    |
+| S60Maps.l57  | Hebrew                 | **No**    |
 | S60Maps.l83  | Latin American Spanish | Yes       |
-| S60Maps.l93  | Ukrainian              | No        |
-| S60Maps.l103 | Galician               | No        |
+| S60Maps.l93  | Ukrainian              | **No**    |
+| S60Maps.l103 | Galician               | **No**    |
 
 You can update any of them or add new one.
 
