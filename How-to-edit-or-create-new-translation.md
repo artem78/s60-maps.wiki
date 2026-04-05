@@ -67,4 +67,4 @@ LANG 01 <b>16</b>
 11) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
 ### Example
-See [this commit](https://github.com/artem78/s60-maps/commit/48adc77a4e2ce44ce7ef9dba390cd4eb57fa4a68) as example.
+See [this commit](https://github.com/artem78/s60-maps/commit/b8cbcf59543ea2c6cdcdbbaded60d79616383850) as example.
