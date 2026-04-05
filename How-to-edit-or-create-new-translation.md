@@ -1,3 +1,5 @@
+_**TODO: update**_
+
 If you want to add new language to this software or edit existing one, this guide describes you how to do this.
 
 # Overview
