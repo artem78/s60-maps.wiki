@@ -8,19 +8,21 @@ Program language depends on language choosed in phone`s settings. If it not foun
 
 All localization files located in [data](https://github.com/artem78/s60-maps/tree/master/data) directory and have names like `S60Maps.lxx` where `xx` 2 or 3 digit language code.
 
-Now we have these translations:
+Now we have these translations with various status of completion:
 
-| Filename     | Language               | Complete? |
-|--------------|------------------------|-----------|
-| S60Maps.l01  | UK English             | Yes       |
-| S60Maps.l04  | Spanish                | Yes       |
-| S60Maps.l13  | Portuguese             | **No**    |
-| S60Maps.l16  | Russian                | Yes       |
-| S60Maps.l27  | Polish                 | **No**    |
-| S60Maps.l57  | Hebrew                 | **No**    |
-| S60Maps.l83  | Latin American Spanish | Yes       |
-| S60Maps.l93  | Ukrainian              | **No**    |
-| S60Maps.l103 | Galician               | **No**    |
+| Filename     | Language               | Complete?             |
+|--------------|------------------------|-----------------------|
+| S60Maps.l01  | UK English             | Yes                   |
+| S60Maps.l04  | Spanish                | Yes                   |
+| S60Maps.l05  | Italian                | Yes                   |
+| S60Maps.l13  | Portuguese             | **No** (up to v1.9)   |
+| S60Maps.l16  | Russian                | Yes                   |
+| S60Maps.l27  | Polish                 | **No** (up to v1.9)   |
+| S60Maps.l44  | Catalan                | **No** (up to v1.19)  |
+| S60Maps.l57  | Hebrew                 | **No** (up to v1.3)   |
+| S60Maps.l83  | Latin American Spanish | Yes                   |
+| S60Maps.l93  | Ukrainian              | **No** (up to v1.9)   |
+| S60Maps.l103 | Galician               | **No** (up to v1.9)   |
 
 You can update any of them or add new one.
 
