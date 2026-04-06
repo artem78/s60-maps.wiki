@@ -1,4 +1,4 @@
-_**TODO: update**_
+_**TODO: update instruction**_
 
 If you want to add new language to this software or edit existing one, this guide describes you how to do this.
 
