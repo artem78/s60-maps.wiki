@@ -10,19 +10,22 @@ All localization files located in [data](https://github.com/artem78/s60-maps/tre
 
 Now we have these translations with various status of completion:
 
-| Filename     | Language               | Complete?             |
-|--------------|------------------------|-----------------------|
-| S60Maps.l01  | UK English             | Yes                   |
-| S60Maps.l04  | Spanish                | Yes                   |
-| S60Maps.l05  | Italian                | Yes                   |
-| S60Maps.l13  | Portuguese             | **No** (up to v1.9)   |
-| S60Maps.l16  | Russian                | Yes                   |
-| S60Maps.l27  | Polish                 | **No** (up to v1.9)   |
-| S60Maps.l44  | Catalan                | **No** (up to v1.19)  |
-| S60Maps.l57  | Hebrew                 | **No** (up to v1.3)   |
-| S60Maps.l83  | Latin American Spanish | Yes                   |
-| S60Maps.l93  | Ukrainian              | **No** (up to v1.9)   |
-| S60Maps.l103 | Galician               | **No** (up to v1.9)   |
+|  Filename  |        Language        |             Translated strings            |Translated up to the version|
+|------------|------------------------|-------------------------------------------|----------------------------|
+| S60Maps.l01|       UK English       |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
+| S60Maps.l04|   Castellano - España  |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
+| S60Maps.l05|         Italian        |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
+| S60Maps.l13|       Portuguese       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
+| S60Maps.l16|         Russian        |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
+| S60Maps.l27|        PL Polish       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
+| S60Maps.l44|         Catalan        | 60/62  ![](https://geps.dev/progress/96.8)|            v1.19           |
+| S60Maps.l57|         Hebrew         | 14/62  ![](https://geps.dev/progress/22.6)|            v1.3            |
+| S60Maps.l83|Español - Hispanoamérica|62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
+| S60Maps.l93|        Ukrainian       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
+|S60Maps.l103|        Galician        | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
+
+*(Data updated at 2026-04-07)*
+
 
 You can update any of them or add new one.
 
