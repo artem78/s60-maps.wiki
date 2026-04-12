@@ -2,32 +2,21 @@ _**TODO: update instruction**_
 
 If you want to add new language to this software or edit existing one, this guide describes you how to do this.
 
-# Overview
+# Language file format desription
 
-Program language depends on language choosed in phone`s settings. If it not found, system try to find similar one or English will be used.
+All localization files located in [/data/](https://github.com/artem78/s60-maps/tree/master/data) directory. Each language in separate file with name like `S60Maps.lxx` (where `xx` — 2 or 3 digit [language code](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e)). These are simple text files with C language syntax. Each string definition starts with `#define` keyword and looks like this:
 
-All localization files located in [data](https://github.com/artem78/s60-maps/tree/master/data) directory and have names like `S60Maps.lxx` where `xx` 2 or 3 digit language code.
+```
+#define qtn_stats_total "Total: %d files, %S"
+```
 
-Now we have these translations with various status of completion:
+Comments starts with two slashes (`//`), for example:
 
-|  Filename  |        Language        |             Translated strings            |Translated up to the version|
-|------------|------------------------|-------------------------------------------|----------------------------|
-| S60Maps.l01|       UK English       |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
-| S60Maps.l04|   Castellano - España  |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
-| S60Maps.l05|         Italian        |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
-| S60Maps.l13|       Portuguese       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
-| S60Maps.l16|         Russian        |62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
-| S60Maps.l27|        PL Polish       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
-| S60Maps.l44|         Catalan        | 60/62  ![](https://geps.dev/progress/96.8)|            v1.19           |
-| S60Maps.l57|         Hebrew         | 14/62  ![](https://geps.dev/progress/22.6)|            v1.3            |
-| S60Maps.l83|Español - Hispanoamérica|62/62  ![](https://geps.dev/progress/100.0)|    **v1.20.1 (Latest)**    |
-| S60Maps.l93|        Ukrainian       | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
-|S60Maps.l103|        Galician        | 36/62  ![](https://geps.dev/progress/58.1)|           v1.9.1           |
+```
+// Added in version 1.4.0:
+```
 
-*(Data updated at 2026-04-07)*
-
-
-You can update any of them or add new one.
+Lines not yet translated contains text in english. For update traslation just edit strings in corresponding file.
 
 # Adding new translation
 ## Easy method
