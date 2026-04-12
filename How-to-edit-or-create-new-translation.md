@@ -6,13 +6,13 @@ If you want to add new language to this software or edit existing one, this guid
 
 All localization files located in [/data/](https://github.com/artem78/s60-maps/tree/master/data) directory. Each language in separate file with name like `S60Maps.lxx` (where `xx` — 2 or 3 digit [language code](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e)). These are simple text files with C language syntax. Each string definition starts with `#define` keyword and looks like this:
 
-```
+```c++
 #define qtn_stats_total "Total: %d files, %S"
 ```
 
 Comments starts with two slashes (`//`), for example:
 
-```
+```c++
 // Added in version 1.4.0:
 ```
 
