@@ -1,5 +1,3 @@
-_**TODO: update instruction**_
-
 If you want to add new language to this software or edit existing one, this guide describes you how to do this.
 
 # Language file format desription
@@ -19,46 +17,86 @@ Comments starts with two slashes (`//`), for example:
 Lines not yet translated contains text in english. For update traslation just edit strings in corresponding file.
 
 # Adding new translation
-## Easy method
+## Easy way
 
-If you are not a <!--Symbian--> developer, just make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file and translate all strings in double quotes. Save file in UTF-8 encoding and [send it to me](mailto:megabyte1024@ya.ru?subject=s60maps%20translation).
+If you are not a developer or advanced user, just make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file and translate all strings in double quotes. Save file in UTF-8 encoding and [send it to me](mailto:megabyte1024@ya.ru?subject=s60maps%20translation).
 
-## More complex method
+## Complete instruction
 
-1) First you need to know numeric code for your language. You can get it from [s60v3](https://gist.github.com/artem78/8604e273009538edbde51243cd8677b5) or [s60v5](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e) lists. For example: for Russian language code is 16.
-2) Make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01) file with your language code in extension (for example: for Russian filename will be `S60Maps.l16`).
-3) Open file in text editor (Notepad++ or what you like) in UTF-8 encoding. Add string `CHARACTER_SET UTF8` before string definitions.<br>
+Unfortunately adding a new language requires many additions in many files.
+
+1) First you need to know numeric code for your language. You can get it from [this table](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e) (last column). In this description I will use abstract language code **00**. You need to replace all appearances of it with your value.
+2) Make copy of [data/S60Maps.l01](https://github.com/artem78/s60-maps/raw/master/data/S60Maps.l01). Change number in extension to your 2/3-digit language code (for example: `S60Maps.l00`).
+3) Open file in text editor (Notepad++ or what you like) in UTF-8 encoding. Uncomment string `CHARACTER_SET UTF8` at the top of the file (just remove `//` at the beginning of string).<br>
 ![](https://i.ibb.co/5FYKgN5/20210109-221823-2.png)
 4) Translate all strings in double quotes in lines started with `#define` keyword.
-5) Make sure your file in **UTF-8** charset and save it<br>
+5) Save file in **UTF-8 encoding**<br>
 ![](https://i.ibb.co/F47zKmpK/20251214-131342.png)
-6) Open `data/S60Maps.loc` file and add these lines (at this place and futher replace **16** with your language code):
-<pre>
-#ifdef LANGUAGE_<b>16</b>
-#include "S60Maps.l<b>16</b>"
-#endif
-</pre>
-7) Open `group/S60Maps.mmp` and add your language code in two places:
-* In line 33:
-<pre>
-START RESOURCE S60Maps.rss
-	HEADER
-	TARGET S60Maps_0xED689B88
-	TARGETPATH resource\apps
-	LANG 01 <b>16</b>
-END
-</pre>
-* And in line 88:
-<pre>
-LANG 01 <b>16</b>
-</pre>
+6) Open `data/S60Maps.loc` file and add these lines to the end of file:
+   <pre>
+   #ifdef LANGUAGE_<b>00</b>
+   #include "S60Maps.l<b>00</b>"
+   #endif
+   </pre>
+7) Open `group/S60Maps.mmp` and add your language code in <u>two places</u>:
+   * Line 33:
+     <pre>
+     START RESOURCE S60Maps.rss
+     	HEADER
+     	TARGET S60Maps_0xED689B88
+     	TARGETPATH resource\apps
+     	LANG 01 <b>00</b>
+     END
+     </pre>
+   * And line 88:
+     <pre>
+     LANG 01 <b>00</b>
+     </pre>
 8) Open `sis/S60Maps.pkg` and add this line:
-<pre>
-"$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>16</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>16</b>"
-</pre>
-9) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
-10) Run and test that it works correctly.
-11) Make pull request to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
+   <pre>
+   "$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>00</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>00</b>"
+   </pre>
+9) In `data/S60Maps.rls` (line ~31) add this string with your language name (replace selected):
+   <pre>
+   #define qtn_lang_<b>yourlang</b>_name "<b>Your language name</b>"
+   </pre>
+   For example:
+    ```
+    #define qtn_lang_russian_name "Русский"
+    ```
+10) In `data/S60Maps.rss` (line ~521) add string:
+    <pre>
+    RESOURCE TBUF r_lang_<b>yourlang</b>_name	{ buf=qtn_lang_<b>yourlang</b>_name; }
+    </pre>
+11) In `src/SettingsListBox.cpp` find `CLanguageListSettingItem::LoadLanguageListL()` (line 194) and add to switch-case statement lines:
+    <pre>
+    case <b>ELangXXX</b>:
+    		{
+    		resourceId = R_LANG_<b>YOURLANG</b>_NAME;
+    		break;
+    		}
+    </pre>
+    Replace **ELangXXX** with value from "Constant" column in [this table](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e#file-symbian-s60v5-language-codes-list-tsv) for your language.
+12) In `src/Utils.cpp` find `MiscUtils::LanguageToIso639Code` (line 710). To switch-case statement add lines for return proper [2-digit Iso639 code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) for your language:
+   <pre>
+   case ELangRussian:
+   	{
+   	aCode.Append('<b>x</b>'); // first letter
+   	aCode.Append('<b>x</b>'); // second letter
+   	break;
+   	}		
+   </pre>
+13) In Carbide IDE open localisation file properties and set encoding to UTF-8
+    ![](https://i.ibb.co/VpTJmJ6z/2026-04-06-114055-2.png) ![](https://i.ibb.co/BHhj4DNz/2026-04-06-114100-2.png)
+    Or just add line to `.settings/org.eclipse.core.resources.prefs` file
+    <pre>
+    encoding//data/S60Maps.l<b>00</b>=UTF-8
+    </pre>
+
+14) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
+15) Run and test that it works correctly.
+16) In `docs/README.md` add to the list of available languages
+17) Make pull request with all changes to [develop](https://github.com/artem78/s60-maps/tree/develop) branch.
 
 ### Example
 See [this commit](https://github.com/artem78/s60-maps/commit/e1077ce2d7fff5c04ad68c63942c6608ee7a6a11) as example.
