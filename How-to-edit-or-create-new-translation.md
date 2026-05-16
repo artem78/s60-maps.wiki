@@ -87,7 +87,9 @@ Unfortunately adding a new language requires many additions in many files.
    	}		
    </pre>
 13) In Carbide IDE open your `S60Maps.lXX` file properties and set encoding to UTF-8
+
     ![](https://i.ibb.co/VpTJmJ6z/2026-04-06-114055-2.png) ![](https://i.ibb.co/BHhj4DNz/2026-04-06-114100-2.png)
+
     Or just add line to `.settings/org.eclipse.core.resources.prefs` file
     <pre>
     encoding//data/S60Maps.l<b>00</b>=UTF-8
