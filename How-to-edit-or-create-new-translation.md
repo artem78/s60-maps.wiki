@@ -39,7 +39,7 @@ Unfortunately adding a new language requires many additions in many files.
    #endif
    </pre>
 7) Open `group/S60Maps.mmp` and add your language code in <u>two places</u>:
-   * Line 33:
+   * Line 46:
      <pre>
      START RESOURCE S60Maps.rss
      	HEADER
@@ -48,11 +48,11 @@ Unfortunately adding a new language requires many additions in many files.
      	LANG 01 <b>00</b>
      END
      </pre>
-   * And line 88:
+   * And line 101:
      <pre>
      LANG 01 <b>00</b>
      </pre>
-8) Open `sis/S60Maps.pkg` and add this line:
+8) Open `sis/S60Maps_symbian9.1.pkg` and `sis/S60Maps_symbian9.2-9.4.pkg`. Add this line to both files:
    <pre>
    "$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>00</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>00</b>"
    </pre>
@@ -64,7 +64,7 @@ Unfortunately adding a new language requires many additions in many files.
     ```
     #define qtn_lang_russian_name "Русский"
     ```
-10) In `data/S60Maps.rss` (line ~521) add string:
+10) In `data/S60Maps.rss` (line ~582) add string:
     <pre>
     RESOURCE TBUF r_lang_<b>yourlang</b>_name	{ buf=qtn_lang_<b>yourlang</b>_name; }
     </pre>
@@ -77,16 +77,16 @@ Unfortunately adding a new language requires many additions in many files.
     		}
     </pre>
     Replace **ELangXXX** with value from "Constant" column in [this table](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e#file-symbian-s60v5-language-codes-list-tsv) for your language.
-12) In `src/Utils.cpp` find `MiscUtils::LanguageToIso639Code` (line 710). To switch-case statement add lines for return proper [2-digit Iso639 code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) for your language:
+12) In `src/Utils.cpp` find `MiscUtils::LanguageToIso639Code` (line 713). To switch-case statement add lines for return proper [2-digit Iso639 code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) for your language:
    <pre>
-   case ELangRussian:
+   case ELangXXX:
    	{
    	aCode.Append('<b>x</b>'); // first letter
    	aCode.Append('<b>x</b>'); // second letter
    	break;
    	}		
    </pre>
-13) In Carbide IDE open localisation file properties and set encoding to UTF-8
+13) In Carbide IDE open your `S60Maps.lXX` file properties and set encoding to UTF-8
     ![](https://i.ibb.co/VpTJmJ6z/2026-04-06-114055-2.png) ![](https://i.ibb.co/BHhj4DNz/2026-04-06-114100-2.png)
     Or just add line to `.settings/org.eclipse.core.resources.prefs` file
     <pre>
