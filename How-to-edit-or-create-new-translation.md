@@ -38,8 +38,8 @@ Unfortunately adding a new language requires many additions in many files.
    #include "S60Maps.l<b>00</b>"
    #endif
    </pre>
-7) Open `group/S60Maps.mmp` and add your language code in <u>two places</u>:
-   * Line 47:
+7) Open `group/S60Maps.mmp` and add your language code in <u>two places</u> to the end of lines:
+   * [Line 47](https://github.com/artem78/s60-maps/blob/f5553bc44cb2b4a614811b45b5dc16ddbd644096/group/S60Maps.mmp#L47):
      <pre>
      START RESOURCE S60Maps.rss
      	HEADER
@@ -48,15 +48,16 @@ Unfortunately adding a new language requires many additions in many files.
      	LANG 01 <b>00</b>
      END
      </pre>
-   * And line 102:
+   * And [line 102](https://github.com/artem78/s60-maps/blob/f5553bc44cb2b4a614811b45b5dc16ddbd644096/group/S60Maps.mmp#L102):
      <pre>
      LANG 01 <b>00</b>
      </pre>
-8) Open `sis/S60Maps_symbian9.1.pkg` and `sis/S60Maps_symbian9.2-9.4.pkg`. Add this line to both files (~line 40):
+8) Open `sis/S60Maps_symbian9.1.pkg` and `sis/S60Maps_symbian9.2-9.4.pkg`. Add this line to both files (~line 40 - [here](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/sis/S60Maps_symbian9.1.pkg#L41) and [here](
+   https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/sis/S60Maps_symbian9.2-9.4.pkg#L44)):
    <pre>
    "$(EPOCROOT)Epoc32\data\z\resource\apps\S60Maps_0xED689B88.r<b>00</b>"		-"!:\resource\apps\S60Maps_0xED689B88.r<b>00</b>"
    </pre>
-9) In `data/S60Maps.rls` (line ~33) add this string with your language name (replace selected):
+9) In `data/S60Maps.rls` ([line ~33](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/data/S60Maps.rls#L34)) add this string with your language name (replace selected):
    <pre>
    #define qtn_lang_<b>yourlang</b>_name "<b>Your language name</b>"
    </pre>
@@ -64,11 +65,11 @@ Unfortunately adding a new language requires many additions in many files.
     ```
     #define qtn_lang_russian_name "Русский"
     ```
-10) In `data/S60Maps.rss` (line ~624) add string:
+10) In `data/S60Maps.rss` ([line ~624](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/data/S60Maps.rss#L625)) add string:
     <pre>
     RESOURCE TBUF r_lang_<b>yourlang</b>_name	{ buf=qtn_lang_<b>yourlang</b>_name; }
     </pre>
-11) In `src/SettingsListBox.cpp` find `CLanguageListSettingItem::LoadLanguageListL()` (line 194) and add to switch-case statement lines:
+11) In `src/SettingsListBox.cpp` find `CLanguageListSettingItem::LoadLanguageListL()` (line 194) and add to switch-case statement [here](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/src/SettingsListBox.cpp#L289) lines:
     <pre>
     case <b>ELangXXX</b>:
     		{
@@ -76,8 +77,8 @@ Unfortunately adding a new language requires many additions in many files.
     		break;
     		}
     </pre>
-    Replace **ELangXXX** with value from "Constant" column in [this table](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e#file-symbian-s60v5-language-codes-list-tsv) for your language.
-12) In `src/Utils.cpp` find `MiscUtils::LanguageToIso639Code` (line 713). To switch-case statement add lines for return proper [2-digit Iso639 code ("Set 1" column)](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) for your language:
+    Replace **ELangXXX** with your value from "Constant" column in [this table](https://gist.github.com/artem78/d1a892ba0b2f4aee3787937f669f3d3e#file-symbian-s60v5-language-codes-list-tsv) for your language.
+12) In `src/Utils.cpp` find `MiscUtils::LanguageToIso639Code` (line 713). To switch-case statement [here](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/src/Utils.cpp#L819) add lines for return proper [2-digit Iso639 code ("Set 1" column)](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes#Table) for your language:
    <pre>
 	case ELangXXX:
    		{
@@ -90,14 +91,14 @@ Unfortunately adding a new language requires many additions in many files.
 
     ![](https://i.ibb.co/VpTJmJ6z/2026-04-06-114055-2.png) ![](https://i.ibb.co/BHhj4DNz/2026-04-06-114100-2.png)
 
-    Or just add line to `.settings/org.eclipse.core.resources.prefs` file
+    Or just add line to the end of `.settings/org.eclipse.core.resources.prefs` file
     <pre>
     encoding//data/S60Maps.l<b>00</b>=UTF-8
     </pre>
 
 14) [Rebuild](https://github.com/artem78/s60-maps/blob/master/docs/COMPILING.md) project in Carbide IDE.
 15) Run and test that it works correctly.
-16) Open `docs/README.md` and add new language to the list of available languages
+16) Open `docs/README.md` and add new language to the list of available languages ([here](https://github.com/artem78/s60-maps/blob/c87fb3297430af016c7f8c887a4e270698bc74b7/docs/README.md?plain=1#L44))
 
     ![](https://i.ibb.co/q3XYRCYb/Screenshot-2026-07-04-at-21-28-27-artem78-s60-maps-Yet-another-maps-for-Symbian-OS.png)
 
